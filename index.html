@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Velora | ڤيلورا — Saudi Visual Production Studio</title>
   <meta name="description" content="Velora is an elite Saudi visual production studio specializing in cinematic films, commercial photography, aerial cinematography, post-production, and AI visuals.">
-  <meta name="keywords" content="Velora, فيلورا, انتاج مرئي, تصوير سينمائي, اعلانات, الرياض, السعودية, فوتوغرافي, مزاج القهوة, AI Visuals">
+  <meta name="keywords" content="Velora, فيلورا, انتاج مرئي, تصوير سينمائي, اعلانات, الرياض, السعودية, فوتوغرافي, مزاج القهوة, AI Visuals, تصحيح ألوان">
   <meta property="og:title" content="Velora | ڤيلورا — Saudi Visual Production Studio">
   <meta property="og:description" content="لا نصنع مجرد محتوى.. بل نبتكر بُعداً بصرياً يُخلّد علامتك.">
   <meta property="og:image" content="assets/images/logo.jpeg">
@@ -41,6 +41,13 @@
     <span class="sound-text" data-i18n="soundOff">SOUND OFF</span>
   </button>
 
+  <!-- Floating Luxury WhatsApp Button -->
+  <a href="https://wa.me/966580430494" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="WhatsApp Velora" data-cursor="CHAT">
+    <div class="float-pulse"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.3C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/></svg>
+    <span class="float-label" data-i18n="floatChat">ابدأ مشروعك عبر واتساب</span>
+  </a>
+
   <!-- Navigation Bar -->
   <header class="navbar-wrapper">
     <nav class="nav" id="navbar">
@@ -55,6 +62,7 @@
       <div class="nav-links" id="navLinks">
         <a href="#work" data-cursor="VIEW" data-i18n="navWork">الأعمال</a>
         <a href="#photography" data-cursor="VIEW" data-i18n="navPhoto">التصوير الفوتوغرافي</a>
+        <a href="#color-grading" data-cursor="VIEW" data-i18n="navGrade">تلوين الصورة</a>
         <a href="#services" data-cursor="VIEW" data-i18n="navServices">الخدمات</a>
         <a href="#studio" data-cursor="VIEW" data-i18n="navAi">الذكاء الاصطناعي</a>
         <a href="#coverage" data-cursor="VIEW" data-i18n="navCoverage">التغطية</a>
@@ -111,10 +119,9 @@
               <span data-i18n="heroBtnExplore">استكشف الأعمال</span>
               <b>↗</b>
             </a>
-            <a href="#contact" class="btn btn-line" data-cursor="OPEN">
-              <span data-i18n="heroBtnStart">ابدأ مشروعك</span>
-              <b>↗</b>
-            </a>
+            <button class="btn btn-line" id="playHeroReel" data-cursor="PLAY">
+              <span data-i18n="heroBtnReel">عرض الفيلم الترويجي 🔊</span>
+            </button>
           </div>
         </div>
       </div>
@@ -324,12 +331,48 @@
       </div>
     </section>
 
+    <!-- NEW: Color Grading Before & After Slider Section -->
+    <section class="color-grading section-pad" id="color-grading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">04 / COLOR SCIENCE & POST</span>
+            <h2 class="head-title">
+              <span data-i18n="gradeHeadA">من لقطة الكاميرا الخام..</span><br>
+              <i data-i18n="gradeHeadB">إلى الإطار السينمائي.</i>
+            </h2>
+          </div>
+          <p class="section-desc" data-i18n="gradeDesc">
+            اسحب المؤشر التفاعلي يميناً ويساراً لاكتشاف التحول البصري الجذري بين لقطة المستشعر الخام (Flat S-Log) والمعالجة اللونية السينمائية الفاخرة المعتمدة لدى ڤيلورا.
+          </p>
+        </div>
+
+        <!-- Before / After Slider -->
+        <div class="comparison-container" id="colorSlider">
+          <div class="comp-slide comp-before">
+            <img src="assets/images/photography/mazaj-01.jpg" alt="Raw Flat Log Footage">
+            <span class="comp-tag tag-before" data-i18n="tagBefore">RAW / FLAT LOG (قبل التلوين)</span>
+          </div>
+          <div class="comp-slide comp-after" id="compAfter">
+            <img src="assets/images/photography/mazaj-01.jpg" alt="Velora Master Cinematic Grade">
+            <span class="comp-tag tag-after" data-i18n="tagAfter">VELORA CINEMATIC GRADE (بعد التلوين)</span>
+          </div>
+          <div class="comp-handle" id="compHandle">
+            <div class="handle-bar"></div>
+            <div class="handle-button" data-cursor="DRAG">
+              <span class="handle-icon">⬌</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Capabilities & Services Section -->
     <section class="services section-pad" id="services">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="kicker">04 / CAPABILITIES</span>
+            <span class="kicker">05 / CAPABILITIES</span>
             <h2 class="head-title">
               <span data-i18n="servHeadA">من الفكرة</span><br>
               <i data-i18n="servHeadB">إلى الإطار الأخير.</i>
@@ -395,7 +438,7 @@
         <div class="ai-scan"></div>
       </div>
       <div class="container ai-content">
-        <span class="kicker">05 / CREATIVE INTELLIGENCE</span>
+        <span class="kicker">06 / CREATIVE INTELLIGENCE</span>
         <h2 class="ai-title">
           <span data-i18n="aiH2A">حين يلتقي التصوير</span><br>
           <i data-i18n="aiH2B">بـ الذكاء الاصطناعي.</i>
@@ -413,7 +456,7 @@
     <!-- Vision Section -->
     <section class="vision section-pad" id="vision">
       <div class="container">
-        <span class="kicker">06 / THE VISION</span>
+        <span class="kicker">07 / THE VISION</span>
         <h2 class="vision-title">
           <span data-i18n="visionH2A">نرى الصورة</span><br>
           <i data-i18n="visionH2B">قبل أن تصبح صورة.</i>
@@ -429,7 +472,7 @@
     <section class="coverage section-pad" id="coverage">
       <div class="container coverage-grid">
         <div class="coverage-text">
-          <span class="kicker">07 / KINGDOM COVERAGE</span>
+          <span class="kicker">08 / KINGDOM COVERAGE</span>
           <h2 class="coverage-title">
             <span data-i18n="covH2A">من الرياض</span><br>
             <i data-i18n="covH2B">إلى العلا ونيوم.</i>
@@ -459,7 +502,7 @@
     <section class="contact section-pad" id="contact">
       <div class="container contact-grid">
         <div class="contact-info">
-          <span class="kicker">08 / INITIATE PRODUCTION</span>
+          <span class="kicker">09 / INITIATE PRODUCTION</span>
           <h2 class="contact-title">
             <span data-i18n="contactH2A">خلّنا نصنع حضوراً</span><br>
             <i data-i18n="contactH2B">بصرياً لا يُنسى.</i>
@@ -540,6 +583,7 @@
         <div class="footer-links">
           <a href="#work" data-i18n="navWork">الأعمال</a>
           <a href="#photography" data-i18n="navPhoto">التصوير الفوتوغرافي</a>
+          <a href="#color-grading" data-i18n="navGrade">تلوين الصورة</a>
           <a href="#services" data-i18n="navServices">الخدمات</a>
           <a href="#studio" data-i18n="navAi">الذكاء الاصطناعي</a>
           <a href="#contact" data-i18n="navContact">تواصل معنا</a>

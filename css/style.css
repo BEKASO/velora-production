@@ -1562,3 +1562,207 @@ img, video {
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
   .scroll-note { display: none; }
 }
+
+/* -------------------- FLOATING WHATSAPP BUTTON -------------------- */
+.floating-whatsapp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0b0b10;
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  padding: 10px 18px 10px 14px;
+  border-radius: 40px;
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 25px rgba(37, 211, 102, 0.25);
+  backdrop-filter: blur(16px);
+  transition: var(--transition);
+}
+
+[dir="ltr"] .floating-whatsapp {
+  right: auto;
+  left: 24px;
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: #25d366;
+  box-shadow: 0 14px 40px rgba(37, 211, 102, 0.4);
+}
+
+.floating-whatsapp svg {
+  width: 24px;
+  height: 24px;
+  color: #25d366;
+}
+
+.float-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.float-pulse {
+  position: absolute;
+  inset: -3px;
+  border-radius: 40px;
+  border: 1px solid rgba(37, 211, 102, 0.6);
+  animation: floatPulseAnim 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes floatPulseAnim {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.12, 1.3); opacity: 0; }
+}
+
+/* -------------------- COLOR GRADING SLIDER -------------------- */
+.color-grading {
+  background: #07070b;
+  border-top: 1px solid var(--line);
+}
+
+.comparison-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 680px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-gold);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.comp-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.comp-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.comp-before img {
+  filter: saturate(0.35) contrast(0.72) brightness(1.16) sepia(0.06);
+}
+
+.comp-after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  z-index: 2;
+  border-left: 2px solid var(--gold);
+}
+
+[dir="rtl"] .comp-after {
+  border-left: none;
+  border-right: 2px solid var(--gold);
+}
+
+.comp-after img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  filter: contrast(1.16) saturate(1.25);
+}
+
+.comp-tag {
+  position: absolute;
+  top: 20px;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(12px);
+  z-index: 5;
+}
+
+.tag-before {
+  right: 20px;
+  background: rgba(10, 10, 15, 0.8);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+[dir="ltr"] .tag-before {
+  right: auto;
+  left: 20px;
+}
+
+.tag-after {
+  left: 20px;
+  background: rgba(212, 175, 55, 0.95);
+  color: #060608;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+[dir="rtl"] .tag-after {
+  left: auto;
+  right: 20px;
+}
+
+.comp-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 44px;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.handle-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.9);
+}
+
+.handle-button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #08080c;
+  border: 2px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+  font-size: 16px;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+  pointer-events: auto;
+  cursor: ew-resize;
+  transition: transform 0.2s ease;
+}
+
+.comparison-container:hover .handle-button {
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .float-label { display: none; }
+  .floating-whatsapp { padding: 12px; border-radius: 50%; }
+}

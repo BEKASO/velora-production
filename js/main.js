@@ -368,7 +368,15 @@
       fLinks: 'روابط سريعة',
       fSocial: 'منصات التواصل',
       crText: 'السجل التجاري: 7054945295',
-      backTop: 'العودة للأعلى ↑'
+      backTop: 'العودة للأعلى ↑',
+      navGrade: 'تلوين الصورة',
+      heroBtnReel: 'عرض الفيلم الترويجي 🔊',
+      gradeHeadA: 'من لقطة الكاميرا الخام..',
+      gradeHeadB: 'إلى الإطار السينمائي.',
+      gradeDesc: 'اسحب المؤشر التفاعلي يميناً ويساراً لاكتشاف التحول البصري الجذري بين لقطة المستشعر الخام (Flat S-Log) والمعالجة اللونية السينمائية الفاخرة المعتمدة لدى ڤيلورا.',
+      tagBefore: 'RAW / FLAT LOG (قبل التلوين)',
+      tagAfter: 'VELORA CINEMATIC GRADE (بعد التلوين)',
+      floatChat: 'ابدأ مشروعك عبر واتساب'
     },
     en: {
       soundOff: 'SOUND OFF',
@@ -432,7 +440,15 @@
       fLinks: 'Navigation',
       fSocial: 'Connect',
       crText: 'Commercial Registration: 7054945295',
-      backTop: 'Back to top ↑'
+      backTop: 'Back to top ↑',
+      navGrade: 'Color Science',
+      heroBtnReel: 'Play Showreel with Sound 🔊',
+      gradeHeadA: 'From Raw Sensor Capture..',
+      gradeHeadB: 'To Master Cinematic Grade.',
+      gradeDesc: 'Drag the interactive slider to reveal the transformative power of our color grading suite from flat camera log to our signature obsidian and gold aesthetic.',
+      tagBefore: 'RAW / S-LOG3 (BEFORE)',
+      tagAfter: 'VELORA MASTER GRADE (AFTER)',
+      floatChat: 'Start Project via WhatsApp'
     }
   };
 
@@ -475,6 +491,68 @@
   const savedLang = localStorage.getItem('velora_lang');
   if (savedLang && savedLang !== 'ar') {
     applyLanguage(savedLang);
+  }
+
+  /* -------------------------------------------------------------
+     9. COLOR GRADING BEFORE / AFTER SLIDER
+  ------------------------------------------------------------- */
+  const colorSlider = document.getElementById('colorSlider');
+  const compAfter = document.getElementById('compAfter');
+  const compHandle = document.getElementById('compHandle');
+
+  if (colorSlider && compAfter && compHandle) {
+    let isDown = false;
+
+    const setPosition = (clientX) => {
+      const rect = colorSlider.getBoundingClientRect();
+      let x = clientX - rect.left;
+      if (x < 0) x = 0;
+      if (x > rect.width) x = rect.width;
+
+      const pct = (x / rect.width) * 100;
+      const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+      if (isRtl) {
+        compAfter.style.width = (100 - pct) + '%';
+      } else {
+        compAfter.style.width = pct + '%';
+      }
+      compHandle.style.left = pct + '%';
+    };
+
+    colorSlider.addEventListener('mousedown', (e) => {
+      isDown = true;
+      setPosition(e.clientX);
+    });
+
+    window.addEventListener('mouseup', () => { isDown = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (isDown) setPosition(e.clientX);
+    });
+
+    colorSlider.addEventListener('touchstart', (e) => {
+      isDown = true;
+      if (e.touches.length > 0) setPosition(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => { isDown = false; });
+    window.addEventListener('touchmove', (e) => {
+      if (isDown && e.touches.length > 0) setPosition(e.touches[0].clientX);
+    }, { passive: true });
+  }
+
+  /* -------------------------------------------------------------
+     10. HERO REEL PLAY WITH AUDIO
+  ------------------------------------------------------------- */
+  const playHeroReel = document.getElementById('playHeroReel');
+  if (playHeroReel && modalVideoPlayer && videoModal) {
+    playHeroReel.addEventListener('click', () => {
+      modalVideoPlayer.src = 'assets/videos/event-coverage.mp4';
+      if (modalVideoTitle) modalVideoTitle.textContent = 'Velora Production Showreel / الفيلم الترويجي';
+      videoModal.classList.add('is-active');
+      videoModal.setAttribute('aria-hidden', 'false');
+      modalVideoPlayer.muted = false;
+      modalVideoPlayer.play().catch(() => {});
+    });
   }
 
 })();

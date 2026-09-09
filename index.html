@@ -170,6 +170,7 @@
         <!-- Filter Controls -->
         <div class="filters">
           <button class="filter-btn active" data-filter="all" data-i18n="filterAll">الكل (All)</button>
+          <button class="filter-btn" data-filter="real-estate" data-i18n="filterRealEstate">عقارات فاخرة (Real Estate)</button>
           <button class="filter-btn" data-filter="commercial" data-i18n="filterComm">إعلانات وأطعمة (Commercials)</button>
           <button class="filter-btn" data-filter="events" data-i18n="filterEvents">فعاليات ومعارض (Events)</button>
           <button class="filter-btn" data-filter="ai" data-i18n="filterAi">الذكاء الاصطناعي (AI Visuals)</button>
@@ -178,10 +179,82 @@
         <!-- Video Portfolio Grid -->
         <div class="project-grid">
 
-          <!-- Project 1: Earth Bakery -->
+          <!-- Project 1: Terrace Cabins 1 (Real Estate) -->
+          <article class="project-card" data-category="real-estate" data-cursor="PLAY">
+            <div class="video-container" data-video="assets/videos/terrace-cabins-1.mp4" data-title="Terrace Cabins / أكواخ تراس الفاخرة">
+              <video class="card-video" muted loop playsinline preload="metadata" poster="assets/images/posters/terrace-cabins-1.jpg">
+                <source src="assets/videos/terrace-cabins-1.mp4" type="video/mp4">
+              </video>
+              <div class="card-overlay">
+                <div class="play-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span data-i18n="playVideo">تشغيل الفيديو</span>
+                </div>
+              </div>
+              <span class="card-tag">Luxury Real Estate</span>
+            </div>
+            <div class="project-meta">
+              <div class="meta-left">
+                <small>Real Estate / Saudi Arabia</small>
+                <h3>TERRACE CABINS</h3>
+                <span class="meta-ar">أكواخ تراس — الطبيعة والإطلالة الفاخرة</span>
+              </div>
+              <strong class="project-num">01</strong>
+            </div>
+          </article>
+
+          <!-- Project 2: Terrace Cabins 2 (Real Estate & Architecture) -->
+          <article class="project-card" data-category="real-estate" data-cursor="PLAY">
+            <div class="video-container" data-video="assets/videos/terrace-cabins-2.mp4" data-title="Terrace Cabins II / أكواخ تراس - تفاصيل العمارة">
+              <video class="card-video" muted loop playsinline preload="metadata" poster="assets/images/posters/terrace-cabins-2.jpg">
+                <source src="assets/videos/terrace-cabins-2.mp4" type="video/mp4">
+              </video>
+              <div class="card-overlay">
+                <div class="play-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span data-i18n="playVideo">تشغيل الفيديو</span>
+                </div>
+              </div>
+              <span class="card-tag">Real Estate & Architecture</span>
+            </div>
+            <div class="project-meta">
+              <div class="meta-left">
+                <small>Architecture / Saudi Arabia</small>
+                <h3>TERRACE CABINS II</h3>
+                <span class="meta-ar">أكواخ تراس — التفاصيل والتصميم الداخلي</span>
+              </div>
+              <strong class="project-num">02</strong>
+            </div>
+          </article>
+
+          <!-- Project 3: Commercials Showcase (Commercials) -->
+          <article class="project-card" data-category="commercial" data-cursor="PLAY">
+            <div class="video-container" data-video="assets/videos/commercial-reel.mp4" data-title="Commercials Showcase / فيلم الإعلانات التجارية">
+              <video class="card-video" muted loop playsinline preload="metadata" poster="assets/images/posters/commercial-reel.jpg">
+                <source src="assets/videos/commercial-reel.mp4" type="video/mp4">
+              </video>
+              <div class="card-overlay">
+                <div class="play-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span data-i18n="playVideo">تشغيل الفيديو</span>
+                </div>
+              </div>
+              <span class="card-tag">Commercials & TVC</span>
+            </div>
+            <div class="project-meta">
+              <div class="meta-left">
+                <small>Commercials / Saudi Arabia</small>
+                <h3>COMMERCIAL SHOWCASE</h3>
+                <span class="meta-ar">فيلم الإعلانات التجارية المتنوعة</span>
+              </div>
+              <strong class="project-num">03</strong>
+            </div>
+          </article>
+
+          <!-- Project 4: Earth Bakery (Commercials / F&B) -->
           <article class="project-card" data-category="commercial" data-cursor="PLAY">
             <div class="video-container" data-video="assets/videos/earth-bakery.mp4" data-title="Earth Bakery / إيرث بيكري">
-              <video class="card-video" muted loop playsinline preload="metadata">
+              <video class="card-video" muted loop playsinline preload="metadata" poster="assets/images/posters/earth-bakery.jpg">
                 <source src="assets/videos/earth-bakery.mp4" type="video/mp4">
               </video>
               <div class="card-overlay">
@@ -198,14 +271,14 @@
                 <h3>EARTH BAKERY</h3>
                 <span class="meta-ar">إعلان إيرث بيكري الفاخر</span>
               </div>
-              <strong class="project-num">01</strong>
+              <strong class="project-num">04</strong>
             </div>
           </article>
 
-          <!-- Project 2: Event Coverage -->
+          <!-- Project 5: The Event (Events & Exhibitions) -->
           <article class="project-card" data-category="events" data-cursor="PLAY">
             <div class="video-container" data-video="assets/videos/event-coverage.mp4" data-title="Exhibitions & Events Coverage / تغطية المعارض والفعاليات">
-              <video class="card-video" muted loop playsinline preload="metadata">
+              <video class="card-video" muted loop playsinline preload="metadata" poster="assets/images/posters/event-coverage.jpg">
                 <source src="assets/videos/event-coverage.mp4" type="video/mp4">
               </video>
               <div class="card-overlay">
@@ -222,14 +295,14 @@
                 <h3>THE EVENT</h3>
                 <span class="meta-ar">تغطية الفعاليات والمؤتمرات الكبرى</span>
               </div>
-              <strong class="project-num">02</strong>
+              <strong class="project-num">05</strong>
             </div>
           </article>
 
-          <!-- Project 3: Naif AI -->
+          <!-- Project 6: Naif AI (AI Visuals) -->
           <article class="project-card" data-category="ai" data-cursor="PLAY">
             <div class="video-container" data-video="assets/videos/naif-ai.mp4" data-title="Naif AI / نايف - إنتاج بصري بالذكاء الاصطناعي">
-              <video class="card-video" muted loop playsinline preload="metadata">
+              <video class="card-video" muted loop playsinline preload="metadata" poster="assets/images/posters/naif-ai.jpg">
                 <source src="assets/videos/naif-ai.mp4" type="video/mp4">
               </video>
               <div class="card-overlay">
@@ -246,14 +319,14 @@
                 <h3>NAIF AI CINEMA</h3>
                 <span class="meta-ar">نايف — خيال بصري بالذكاء الاصطناعي</span>
               </div>
-              <strong class="project-num">03</strong>
+              <strong class="project-num">06</strong>
             </div>
           </article>
 
-          <!-- Project 4: Hami -->
+          <!-- Project 7: Hami Campaign (Brand Narrative) -->
           <article class="project-card" data-category="commercial" data-cursor="PLAY">
             <div class="video-container" data-video="assets/videos/hami.mp4" data-title="Hami / همي - فيلم إعلاني وهوية">
-              <video class="card-video" muted loop playsinline preload="metadata">
+              <video class="card-video" muted loop playsinline preload="metadata" poster="assets/images/posters/hami.jpg">
                 <source src="assets/videos/hami.mp4" type="video/mp4">
               </video>
               <div class="card-overlay">
@@ -270,11 +343,11 @@
                 <h3>HAMI CAMPAIGN</h3>
                 <span class="meta-ar">حملة همي — هوية بصرية وسرد سينمائي</span>
               </div>
-              <strong class="project-num">04</strong>
+              <strong class="project-num">07</strong>
             </div>
           </article>
 
-        </div>
+        </div></div>
       </div>
     </section>
 
@@ -296,35 +369,35 @@
 
         <div class="gallery-grid">
           <div class="gallery-item item-lg" data-cursor="VIEW" data-img="assets/images/photography/mazaj-01.jpg" data-caption="مزاج القهوة — لقطة البورتافلتر وانسكاب الإسبريسو">
-            <img src="assets/images/photography/mazaj-01.jpg" alt="مزاج القهوة - تصوير فوتوغرافي" loading="lazy">
+            <img src="assets/images/photography/mazaj-01.jpg" alt="مزاج القهوة - تصوير فوتوغرافي" >
             <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
           </div>
           <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-02.jpg" data-caption="مزاج القهوة — قطرات الاستخلاص الذهبية">
-            <img src="assets/images/photography/mazaj-02.jpg" alt="مزاج القهوة - تفاصيل القهوة" loading="lazy">
+            <img src="assets/images/photography/mazaj-02.jpg" alt="مزاج القهوة - تفاصيل القهوة" >
             <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
           </div>
           <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-03.jpg" data-caption="مزاج القهوة — تناغم الإضاءة والتحميص">
-            <img src="assets/images/photography/mazaj-03.jpg" alt="مزاج القهوة - إضاءة تجارية" loading="lazy">
+            <img src="assets/images/photography/mazaj-03.jpg" alt="مزاج القهوة - إضاءة تجارية" >
             <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
           </div>
           <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-04.jpg" data-caption="مزاج القهوة — قوام الكريما المثالية">
-            <img src="assets/images/photography/mazaj-04.jpg" alt="مزاج القهوة - قهوة مختصة" loading="lazy">
+            <img src="assets/images/photography/mazaj-04.jpg" alt="مزاج القهوة - قهوة مختصة" >
             <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
           </div>
           <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-05.jpg" data-caption="مزاج القهوة — سحر البخار والدفء">
-            <img src="assets/images/photography/mazaj-05.jpg" alt="مزاج القهوة - لقطة سينمائية" loading="lazy">
+            <img src="assets/images/photography/mazaj-05.jpg" alt="مزاج القهوة - لقطة سينمائية" >
             <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
           </div>
           <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-06.jpg" data-caption="مزاج القهوة — تكوين فني للمنتج">
-            <img src="assets/images/photography/mazaj-06.jpg" alt="مزاج القهوة - تصوير المنتجات" loading="lazy">
+            <img src="assets/images/photography/mazaj-06.jpg" alt="مزاج القهوة - تصوير المنتجات" >
             <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
           </div>
           <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-07.jpg" data-caption="مزاج القهوة — زاوية تركيز سينمائية">
-            <img src="assets/images/photography/mazaj-07.jpg" alt="مزاج القهوة - تفاصيل" loading="lazy">
+            <img src="assets/images/photography/mazaj-07.jpg" alt="مزاج القهوة - تفاصيل" >
             <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
           </div>
           <div class="gallery-item item-wide" data-cursor="VIEW" data-img="assets/images/photography/mazaj-08.jpg" data-caption="مزاج القهوة — اللوحة الكاملة">
-            <img src="assets/images/photography/mazaj-08.jpg" alt="مزاج القهوة - العرض النهائي" loading="lazy">
+            <img src="assets/images/photography/mazaj-08.jpg" alt="مزاج القهوة - العرض النهائي" >
             <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
           </div>
         </div>

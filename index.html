@@ -1,0 +1,604 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velora | ڤيلورا — Saudi Visual Production Studio</title>
+  <meta name="description" content="Velora is an elite Saudi visual production studio specializing in cinematic films, commercial photography, aerial cinematography, post-production, and AI visuals.">
+  <meta name="keywords" content="Velora, فيلورا, انتاج مرئي, تصوير سينمائي, اعلانات, الرياض, السعودية, فوتوغرافي, مزاج القهوة, AI Visuals">
+  <meta property="og:title" content="Velora | ڤيلورا — Saudi Visual Production Studio">
+  <meta property="og:description" content="لا نصنع مجرد محتوى.. بل نبتكر بُعداً بصرياً يُخلّد علامتك.">
+  <meta property="og:image" content="assets/images/logo.jpeg">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+  <!-- Custom Cinematic Cursor -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-label" data-active="0"></div>
+  </div>
+
+  <!-- Film Grain Overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Ambient Sound Control -->
+  <button class="sound-toggle" id="soundBtn" aria-label="Toggle Cinematic Ambient Sound" data-cursor="SOUND">
+    <span class="sound-wave">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <span class="sound-text" data-i18n="soundOff">SOUND OFF</span>
+  </button>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <nav class="nav" id="navbar">
+      <a href="#home" class="wordmark" data-cursor="OPEN">
+        <img src="assets/images/logo.jpeg" alt="Velora Logo" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-en">VELORA</span>
+          <small class="brand-ar">ڤيلورا</small>
+        </div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#work" data-cursor="VIEW" data-i18n="navWork">الأعمال</a>
+        <a href="#photography" data-cursor="VIEW" data-i18n="navPhoto">التصوير الفوتوغرافي</a>
+        <a href="#services" data-cursor="VIEW" data-i18n="navServices">الخدمات</a>
+        <a href="#studio" data-cursor="VIEW" data-i18n="navAi">الذكاء الاصطناعي</a>
+        <a href="#coverage" data-cursor="VIEW" data-i18n="navCoverage">التغطية</a>
+        <a href="#contact" data-cursor="VIEW" data-i18n="navContact">تواصل</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langBtn" aria-label="Switch Language" data-cursor="SWITCH">
+          <span class="curr-lang">EN</span>
+          <span class="arrow">↔</span>
+          <span class="other-lang">العربية</span>
+        </button>
+        <a class="nav-cta btn btn-gold-sm" href="#contact" data-cursor="EXPLORE" data-i18n="navCta">
+          <span>ابدأ مشروعك</span>
+          <b>↗</b>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open Navigation Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <video class="hero-video" autoplay muted loop playsinline poster="assets/images/photography/mazaj-01.jpg">
+          <source src="assets/videos/event-coverage.mp4" type="video/mp4">
+        </video>
+        <div class="hero-vignette"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-light-field"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="eyebrow">
+          <span class="gold-line"></span>
+          <span data-i18n="heroBadge">SAUDI VISUAL PRODUCTION / RIYADH • استوديو إنتاج بصري سعودي</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-sub" data-i18n="heroH1A">لا نصنع مجرد محتوى..</span>
+          <em class="title-main" data-i18n="heroH1B">بل نبتكر بُعداً بصرياً يُخلّد علامتك.</em>
+        </h1>
+
+        <div class="hero-lower">
+          <p class="hero-desc" data-i18n="heroDesc">
+            سينما، تصوير تجاري، مونتاج احترافي، وذكاء اصطناعي لصناعة حضور بصري استثنائي ولا يُنسى في كافة مدن المملكة.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-gold" data-cursor="EXPLORE">
+              <span data-i18n="heroBtnExplore">استكشف الأعمال</span>
+              <b>↗</b>
+            </a>
+            <a href="#contact" class="btn btn-line" data-cursor="OPEN">
+              <span data-i18n="heroBtnStart">ابدأ مشروعك</span>
+              <b>↗</b>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-note">
+        <span class="scroll-line"></span>
+        <span data-i18n="scrollNote">SCROLL TO EXPERIENCE</span>
+      </div>
+    </section>
+
+    <!-- Manifesto / Statement Section -->
+    <section class="statement section-pad">
+      <div class="container statement-grid">
+        <div class="kicker-wrap">
+          <span class="kicker">01 / THE PHILOSOPHY</span>
+        </div>
+        <div class="statement-body">
+          <h2 class="statement-h2">
+            <span data-i18n="statementH2A">الأعمال التي تتحدث بصرياً</span><br>
+            <i data-i18n="statementH2B">قبل أن نتحدث عنها.</i>
+          </h2>
+          <p class="statement-p" data-i18n="statementText">
+            في ڤيلورا، لا نؤمن باللقطات العابرة. نصنع لغة سينمائية متكاملة تبدأ من الفكرة والهوية، وتكتمل في أدق تفاصيل الإطار الأخير — بإيقاع محسوب، إضاءة مدروسة، وتكوينات تمنح علامتك الثقل البصري الذي تستحقه.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Video Work Section -->
+    <section class="work section-pad" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">02 / SELECTED WORK</span>
+            <h2 class="head-title">
+              <span data-i18n="workHeadA">اختيارات سينمائية من</span><br>
+              <i data-i18n="workHeadB">أعمالنا.</i>
+            </h2>
+          </div>
+          <a href="#contact" class="text-link" data-cursor="OPEN">
+            <span data-i18n="workCta">هل لديك فكرة مشروع؟ تواصل معنا</span>
+            <b>↗</b>
+          </a>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all" data-i18n="filterAll">الكل (All)</button>
+          <button class="filter-btn" data-filter="commercial" data-i18n="filterComm">إعلانات وأطعمة (Commercials)</button>
+          <button class="filter-btn" data-filter="events" data-i18n="filterEvents">فعاليات ومعارض (Events)</button>
+          <button class="filter-btn" data-filter="ai" data-i18n="filterAi">الذكاء الاصطناعي (AI Visuals)</button>
+        </div>
+
+        <!-- Video Portfolio Grid -->
+        <div class="project-grid">
+
+          <!-- Project 1: Earth Bakery -->
+          <article class="project-card" data-category="commercial" data-cursor="PLAY">
+            <div class="video-container" data-video="assets/videos/earth-bakery.mp4" data-title="Earth Bakery / إيرث بيكري">
+              <video class="card-video" muted loop playsinline preload="metadata">
+                <source src="assets/videos/earth-bakery.mp4" type="video/mp4">
+              </video>
+              <div class="card-overlay">
+                <div class="play-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span data-i18n="playVideo">تشغيل الفيديو</span>
+                </div>
+              </div>
+              <span class="card-tag">Food & Beverage</span>
+            </div>
+            <div class="project-meta">
+              <div class="meta-left">
+                <small>Commercial / Riyadh</small>
+                <h3>EARTH BAKERY</h3>
+                <span class="meta-ar">إعلان إيرث بيكري الفاخر</span>
+              </div>
+              <strong class="project-num">01</strong>
+            </div>
+          </article>
+
+          <!-- Project 2: Event Coverage -->
+          <article class="project-card" data-category="events" data-cursor="PLAY">
+            <div class="video-container" data-video="assets/videos/event-coverage.mp4" data-title="Exhibitions & Events Coverage / تغطية المعارض والفعاليات">
+              <video class="card-video" muted loop playsinline preload="metadata">
+                <source src="assets/videos/event-coverage.mp4" type="video/mp4">
+              </video>
+              <div class="card-overlay">
+                <div class="play-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span data-i18n="playVideo">تشغيل الفيديو</span>
+                </div>
+              </div>
+              <span class="card-tag">Events & Coverage</span>
+            </div>
+            <div class="project-meta">
+              <div class="meta-left">
+                <small>Exhibitions / Saudi Arabia</small>
+                <h3>THE EVENT</h3>
+                <span class="meta-ar">تغطية الفعاليات والمؤتمرات الكبرى</span>
+              </div>
+              <strong class="project-num">02</strong>
+            </div>
+          </article>
+
+          <!-- Project 3: Naif AI -->
+          <article class="project-card" data-category="ai" data-cursor="PLAY">
+            <div class="video-container" data-video="assets/videos/naif-ai.mp4" data-title="Naif AI / نايف - إنتاج بصري بالذكاء الاصطناعي">
+              <video class="card-video" muted loop playsinline preload="metadata">
+                <source src="assets/videos/naif-ai.mp4" type="video/mp4">
+              </video>
+              <div class="card-overlay">
+                <div class="play-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span data-i18n="playVideo">تشغيل الفيديو</span>
+                </div>
+              </div>
+              <span class="card-tag">AI Visuals</span>
+            </div>
+            <div class="project-meta">
+              <div class="meta-left">
+                <small>Creative Intelligence / Concept</small>
+                <h3>NAIF AI CINEMA</h3>
+                <span class="meta-ar">نايف — خيال بصري بالذكاء الاصطناعي</span>
+              </div>
+              <strong class="project-num">03</strong>
+            </div>
+          </article>
+
+          <!-- Project 4: Hami -->
+          <article class="project-card" data-category="commercial" data-cursor="PLAY">
+            <div class="video-container" data-video="assets/videos/hami.mp4" data-title="Hami / همي - فيلم إعلاني وهوية">
+              <video class="card-video" muted loop playsinline preload="metadata">
+                <source src="assets/videos/hami.mp4" type="video/mp4">
+              </video>
+              <div class="card-overlay">
+                <div class="play-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span data-i18n="playVideo">تشغيل الفيديو</span>
+                </div>
+              </div>
+              <span class="card-tag">Brand Narrative</span>
+            </div>
+            <div class="project-meta">
+              <div class="meta-left">
+                <small>Commercial / Storytelling</small>
+                <h3>HAMI CAMPAIGN</h3>
+                <span class="meta-ar">حملة همي — هوية بصرية وسرد سينمائي</span>
+              </div>
+              <strong class="project-num">04</strong>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Photography Gallery: Mazaj Al Qahwa -->
+    <section class="photography section-pad" id="photography">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">03 / COMMERCIAL PHOTOGRAPHY</span>
+            <h2 class="head-title">
+              <span data-i18n="photoHeadA">معرض التصوير التجاري:</span><br>
+              <i data-i18n="photoHeadB">مزاج القهوة.</i>
+            </h2>
+          </div>
+          <p class="section-desc" data-i18n="photoDesc">
+            سلسلة تصوير فوتوغرافي تجاري فاخر تُجسّد دفء وتفاصيل القهوة المختصة، بضبط دقيق للإضاءة والظلال وزوايا الرؤية السينمائية.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item item-lg" data-cursor="VIEW" data-img="assets/images/photography/mazaj-01.jpg" data-caption="مزاج القهوة — لقطة البورتافلتر وانسكاب الإسبريسو">
+            <img src="assets/images/photography/mazaj-01.jpg" alt="مزاج القهوة - تصوير فوتوغرافي" loading="lazy">
+            <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
+          </div>
+          <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-02.jpg" data-caption="مزاج القهوة — قطرات الاستخلاص الذهبية">
+            <img src="assets/images/photography/mazaj-02.jpg" alt="مزاج القهوة - تفاصيل القهوة" loading="lazy">
+            <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
+          </div>
+          <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-03.jpg" data-caption="مزاج القهوة — تناغم الإضاءة والتحميص">
+            <img src="assets/images/photography/mazaj-03.jpg" alt="مزاج القهوة - إضاءة تجارية" loading="lazy">
+            <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
+          </div>
+          <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-04.jpg" data-caption="مزاج القهوة — قوام الكريما المثالية">
+            <img src="assets/images/photography/mazaj-04.jpg" alt="مزاج القهوة - قهوة مختصة" loading="lazy">
+            <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
+          </div>
+          <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-05.jpg" data-caption="مزاج القهوة — سحر البخار والدفء">
+            <img src="assets/images/photography/mazaj-05.jpg" alt="مزاج القهوة - لقطة سينمائية" loading="lazy">
+            <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
+          </div>
+          <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-06.jpg" data-caption="مزاج القهوة — تكوين فني للمنتج">
+            <img src="assets/images/photography/mazaj-06.jpg" alt="مزاج القهوة - تصوير المنتجات" loading="lazy">
+            <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
+          </div>
+          <div class="gallery-item" data-cursor="VIEW" data-img="assets/images/photography/mazaj-07.jpg" data-caption="مزاج القهوة — زاوية تركيز سينمائية">
+            <img src="assets/images/photography/mazaj-07.jpg" alt="مزاج القهوة - تفاصيل" loading="lazy">
+            <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
+          </div>
+          <div class="gallery-item item-wide" data-cursor="VIEW" data-img="assets/images/photography/mazaj-08.jpg" data-caption="مزاج القهوة — اللوحة الكاملة">
+            <img src="assets/images/photography/mazaj-08.jpg" alt="مزاج القهوة - العرض النهائي" loading="lazy">
+            <div class="item-overlay"><span>تكبير الصورة ↗</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities & Services Section -->
+    <section class="services section-pad" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">04 / CAPABILITIES</span>
+            <h2 class="head-title">
+              <span data-i18n="servHeadA">من الفكرة</span><br>
+              <i data-i18n="servHeadB">إلى الإطار الأخير.</i>
+            </h2>
+          </div>
+          <p class="section-desc" data-i18n="servDesc">
+            منظومة إنتاج متكاملة مصممة لخدمة العلامات التجارية والمشاريع الرائدة التي تبحث عن بصمة بصرية لا تضاهى.
+          </p>
+        </div>
+
+        <div class="service-list">
+          <div class="service-row" data-cursor="EXPLORE">
+            <span class="service-num">01</span>
+            <h3 class="service-en">Luxury Real Estate</h3>
+            <p class="service-ar" data-i18n="s1">تصوير العقارات الفاخرة والمشاريع الكبرى والضيافة</p>
+            <b class="service-arrow">↗</b>
+          </div>
+          <div class="service-row" data-cursor="EXPLORE">
+            <span class="service-num">02</span>
+            <h3 class="service-en">Cinematic Aerial & FPV</h3>
+            <p class="service-ar" data-i18n="s2">التصوير الجوي السينمائي وطائرات الـ FPV السريعة</p>
+            <b class="service-arrow">↗</b>
+          </div>
+          <div class="service-row" data-cursor="EXPLORE">
+            <span class="service-num">03</span>
+            <h3 class="service-en">Commercials & Brand Films</h3>
+            <p class="service-ar" data-i18n="s3">الأفلام الإعلانية والحملات الترويجية والسرد القصصي</p>
+            <b class="service-arrow">↗</b>
+          </div>
+          <div class="service-row" data-cursor="EXPLORE">
+            <span class="service-num">04</span>
+            <h3 class="service-en">Food & Beverage Commercials</h3>
+            <p class="service-ar" data-i18n="s4">إعلانات المطاعم والكافيهات وتصوير الأطعمة الفاخرة</p>
+            <b class="service-arrow">↗</b>
+          </div>
+          <div class="service-row" data-cursor="EXPLORE">
+            <span class="service-num">05</span>
+            <h3 class="service-en">Events & Exhibitions</h3>
+            <p class="service-ar" data-i18n="s5">التغطيات السينمائية للمعارض والفعاليات والمؤتمرات</p>
+            <b class="service-arrow">↗</b>
+          </div>
+          <div class="service-row" data-cursor="EXPLORE">
+            <span class="service-num">06</span>
+            <h3 class="service-en">AI Visuals & Creative Tech</h3>
+            <p class="service-ar" data-i18n="s6">الإنتاج البصري الهجين المدعوم بالذكاء الاصطناعي</p>
+            <b class="service-arrow">↗</b>
+          </div>
+          <div class="service-row" data-cursor="EXPLORE">
+            <span class="service-num">07</span>
+            <h3 class="service-en">Post-Production & Color Grading</h3>
+            <p class="service-ar" data-i18n="s7">المونتاج الاحترافي، التصحيح والتلوين السينمائي وهندسة الصوت</p>
+            <b class="service-arrow">↗</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Visuals / Studio Section -->
+    <section class="ai-section" id="studio">
+      <div class="ai-canvas">
+        <div class="gold-orb orb1"></div>
+        <div class="gold-orb orb2"></div>
+        <div class="ai-scan"></div>
+      </div>
+      <div class="container ai-content">
+        <span class="kicker">05 / CREATIVE INTELLIGENCE</span>
+        <h2 class="ai-title">
+          <span data-i18n="aiH2A">حين يلتقي التصوير</span><br>
+          <i data-i18n="aiH2B">بـ الذكاء الاصطناعي.</i>
+        </h2>
+        <p class="ai-desc" data-i18n="aiDesc">
+          تجارب بصرية هجينة تمزج بين مهارات الإخراج الفعلي وأحدث تقنيات الذكاء الاصطناعي التوليدي، لبناء عوالم ومفاهيم بصرية استثنائية تتجاوز حدود الواقع وتمنح حملتك تفوقاً لا يُمحى.
+        </p>
+        <a href="#contact" class="text-link" data-cursor="OPEN">
+          <span data-i18n="aiLink">استشرنا حول مشاريع AI Visuals</span>
+          <b>↗</b>
+        </a>
+      </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision section-pad" id="vision">
+      <div class="container">
+        <span class="kicker">06 / THE VISION</span>
+        <h2 class="vision-title">
+          <span data-i18n="visionH2A">نرى الصورة</span><br>
+          <i data-i18n="visionH2B">قبل أن تصبح صورة.</i>
+        </h2>
+        <div class="vision-bottom">
+          <p>We visualize the frame long before it exists.</p>
+          <span>VELORA / ڤيلورا — SAUDI ARABIA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saudi Geographic Coverage Section -->
+    <section class="coverage section-pad" id="coverage">
+      <div class="container coverage-grid">
+        <div class="coverage-text">
+          <span class="kicker">07 / KINGDOM COVERAGE</span>
+          <h2 class="coverage-title">
+            <span data-i18n="covH2A">من الرياض</span><br>
+            <i data-i18n="covH2B">إلى العلا ونيوم.</i>
+          </h2>
+          <p class="coverage-desc" data-i18n="covDesc">
+            طواقم تصوير وإنتاج متحركة ومجهزة بأحدث المعدات السينمائية لتغطية كافة مشاريع المملكة برؤية موحدة وأعلى معايير الجودة العالمية.
+          </p>
+        </div>
+
+        <div class="city-radar" aria-hidden="true">
+          <div class="city-ring-outer"></div>
+          <div class="city-ring-inner"></div>
+          <div class="city-center">
+            <img src="assets/images/logo.jpeg" alt="Velora Mark" class="radar-logo">
+          </div>
+          <span class="city-node c1">الرياض / Riyadh</span>
+          <span class="city-node c2">جدة / Jeddah</span>
+          <span class="city-node c3">الخبر / Khobar</span>
+          <span class="city-node c4">العلا / AlUla</span>
+          <span class="city-node c5">أبها / Abha</span>
+          <span class="city-node c6">نيوم / NEOM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Booking Section -->
+    <section class="contact section-pad" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="kicker">08 / INITIATE PRODUCTION</span>
+          <h2 class="contact-title">
+            <span data-i18n="contactH2A">خلّنا نصنع حضوراً</span><br>
+            <i data-i18n="contactH2B">بصرياً لا يُنسى.</i>
+          </h2>
+          <p class="contact-desc" data-i18n="contactDesc">
+            أخبرنا عن فكرة مشروعك، وسنقوم بتحويلها إلى اتجاه إخراجي مدروس وخطة إنتاج متكاملة تنطلق فوراً.
+          </p>
+
+          <div class="contact-direct">
+            <a href="https://wa.me/966580430494" target="_blank" rel="noopener noreferrer" class="whatsapp-badge" data-cursor="CHAT">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.3C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/></svg>
+              <div>
+                <span>تواصل مباشر عبر واتساب</span>
+                <strong>+966 58 043 0494</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- WhatsApp Quick-Booking Form -->
+        <form class="contact-form" id="projectForm">
+          <div class="form-group">
+            <label for="clientName" data-i18n="lblClientName">الاسم الكريم *</label>
+            <input type="text" id="clientName" required placeholder="أدخل اسمك الكريم">
+          </div>
+
+          <div class="form-group">
+            <label for="companyName" data-i18n="lblCompanyName">اسم الشركة أو العلامة</label>
+            <input type="text" id="companyName" placeholder="مثال: مخابز إيرث، مقهى...">
+          </div>
+
+          <div class="form-group">
+            <label for="serviceSelect" data-i18n="lblService">الخدمة المطلوبة *</label>
+            <select id="serviceSelect" required>
+              <option value="" disabled selected>اختر نوع الإنتاج المطلوب</option>
+              <option value="فيديو إعلاني سينمائي">فيديو إعلاني سينمائي (Commercial Film)</option>
+              <option value="تصوير فوتوغرافي تجاري">تصوير فوتوغرافي تجاري (Photography)</option>
+              <option value="تغطية معارض وفعاليات">تغطية معارض وفعاليات (Events & Exhibitions)</option>
+              <option value="تصوير عقارات فاخرة و FPV">تصوير عقارات فاخرة و FPV (Real Estate)</option>
+              <option value="إنتاج بالذكاء الاصطناعي">إنتاج بصري بالذكاء الاصطناعي (AI Visuals)</option>
+              <option value="مونتاج وتلوين سينمائي">مونتاج وتلوين سينمائي (Post & Color)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="citySelect" data-i18n="lblCity">المدينة أو المنطقة *</label>
+            <input type="text" id="citySelect" required placeholder="الرياض، جدة، العلا، الخبر...">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="projectDetails" data-i18n="lblDetails">تفاصيل الفكرة والمشروع</label>
+            <textarea id="projectDetails" rows="4" placeholder="اكتب لنا نبذة عن المشروع، الموعد التقريبي، أو أي تفاصيل ترغب بمشاركتها..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold full-width" data-cursor="EXPLORE">
+            <span data-i18n="btnSubmit">إرسال وبدء المشروع عبر واتساب</span>
+            <b>↗</b>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <div class="brand-row">
+          <img src="assets/images/logo.jpeg" alt="Velora Logo" class="footer-logo-img">
+          <span class="footer-logo">VELORA <small>ڤيلورا</small></span>
+        </div>
+        <p class="footer-tagline">Cinematic Film • Commercial Photography • Post-Production • AI Visuals</p>
+        <p class="footer-location">Riyadh, Kingdom of Saudi Arabia</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="fLinks">روابط سريعة</h4>
+        <div class="footer-links">
+          <a href="#work" data-i18n="navWork">الأعمال</a>
+          <a href="#photography" data-i18n="navPhoto">التصوير الفوتوغرافي</a>
+          <a href="#services" data-i18n="navServices">الخدمات</a>
+          <a href="#studio" data-i18n="navAi">الذكاء الاصطناعي</a>
+          <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="fSocial">منصات التواصل</h4>
+        <div class="footer-social">
+          <a href="https://instagram.com/veloramedia40" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://tiktok.com/@velora6074" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+          <a href="https://snapchat.com/t/6Gi3GaFZ" target="_blank" rel="noopener noreferrer">Snapchat ↗</a>
+          <a href="https://wa.me/966580430494" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <div class="footer-legal">
+        <span data-i18n="crText">السجل التجاري: 7054945295</span>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 Velora Visual Production Studio. All rights reserved.</span>
+      </div>
+      <a href="#top" class="back-top" data-cursor="TOP">
+        <span data-i18n="backTop">العودة للأعلى ↑</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Video Modal Player -->
+  <div class="modal video-modal" id="videoModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeVideoModal" aria-label="إغلاق الفيديو">✕</button>
+      <div class="modal-video-box">
+        <video id="modalVideoPlayer" controls playsinline></video>
+      </div>
+      <div class="modal-meta">
+        <h3 id="modalVideoTitle">العنوان</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal photo-modal" id="photoModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog photo-dialog">
+      <button class="modal-close" id="closePhotoModal" aria-label="إغلاق الصورة">✕</button>
+      <div class="modal-photo-box">
+        <img id="lightboxImg" src="" alt="عرض مكبر">
+      </div>
+      <div class="modal-meta">
+        <p id="lightboxCaption">وصف الصورة</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

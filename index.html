@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body class="is-loading">
 
@@ -180,39 +180,25 @@
         <!-- Video Portfolio Grid -->
         <div class="project-grid">
 
-          <!-- Featured: Awn Association (one film, landscape + portrait masters) -->
+          <!-- Featured: Awn Association -->
           <article class="project-card project-featured" data-category="institutional" data-cursor="PLAY">
-            <div class="featured-pair">
-              <div class="video-container is-landscape" data-video="assets/videos/awn-landscape.mp4" data-title="Awn Association / جمعية عون لعلاج الإدمان" role="button" tabindex="0" aria-label="تشغيل فيلم جمعية عون، نسخة الشاشات 16:9">
-                <video class="card-video" muted loop playsinline preload="none" poster="assets/images/posters/awn-landscape.jpg">
-                  <source src="assets/videos/awn-landscape.mp4" type="video/mp4">
-                </video>
-                <div class="card-overlay">
-                  <div class="play-badge">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    <span data-i18n="playVideo">تشغيل الفيديو</span>
-                  </div>
+            <div class="video-container" data-video="assets/videos/awn-landscape.mp4" data-title="Awn Association / جمعية عون لعلاج الإدمان" role="button" tabindex="0" aria-label="تشغيل فيلم جمعية عون">
+              <video class="card-video" muted loop playsinline preload="none" poster="assets/images/posters/awn-landscape.jpg">
+                <source src="assets/videos/awn-landscape.mp4" type="video/mp4">
+              </video>
+              <div class="card-overlay">
+                <div class="play-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span data-i18n="playVideo">تشغيل الفيديو</span>
                 </div>
-                <span class="card-tag" data-i18n="awnWide">نسخة الشاشات 16:9</span>
               </div>
-              <div class="video-container is-portrait" data-video="assets/videos/awn-portrait.mp4" data-title="Awn Association / جمعية عون لعلاج الإدمان" role="button" tabindex="0" aria-label="تشغيل فيلم جمعية عون، نسخة الجوال 9:16">
-                <video class="card-video" muted loop playsinline preload="none" poster="assets/images/posters/awn-portrait.jpg">
-                  <source src="assets/videos/awn-portrait.mp4" type="video/mp4">
-                </video>
-                <div class="card-overlay">
-                  <div class="play-badge">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    <span data-i18n="playVideo">تشغيل الفيديو</span>
-                  </div>
-                </div>
-                <span class="card-tag" data-i18n="awnTall">نسخة الجوال 9:16</span>
-              </div>
+              <span class="card-tag">Institutional Film</span>
             </div>
             <div class="project-meta">
               <div class="meta-left">
                 <small>Institutional Film / Abha</small>
                 <h3>AWN ASSOCIATION</h3>
-                <span class="meta-ar" data-i18n="awnDesc">جمعية عون لعلاج الإدمان بعسير — فيلم تعريفي واحد بنسختين: للشاشات وللجوال</span>
+                <span class="meta-ar" data-i18n="awnDesc">جمعية عون لعلاج الإدمان بعسير — فيلم تعريفي</span>
               </div>
             </div>
           </article>
@@ -464,13 +450,13 @@
             <img src="assets/images/photography/mazaj-01.jpg" alt="Raw Flat Log Footage">
             <span class="comp-tag tag-before" data-i18n="tagBefore">RAW / FLAT LOG (قبل التلوين)</span>
           </div>
-          <div class="comp-slide comp-after" id="compAfter">
+          <div class="comp-slide comp-after">
             <img src="assets/images/photography/mazaj-01.jpg" alt="Velora Master Cinematic Grade">
             <span class="comp-tag tag-after" data-i18n="tagAfter">VELORA CINEMATIC GRADE (بعد التلوين)</span>
           </div>
-          <div class="comp-handle" id="compHandle">
+          <div class="comp-handle">
             <div class="handle-bar"></div>
-            <div class="handle-button" data-cursor="DRAG">
+            <div class="handle-button" id="compHandle" data-cursor="DRAG" role="slider" tabindex="0" aria-label="قبل وبعد التلوين / Before and after grading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
               <span class="handle-icon">⬌</span>
             </div>
           </div>
@@ -754,6 +740,6 @@
   </div>
 
   <!-- JavaScript -->
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

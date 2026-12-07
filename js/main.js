@@ -350,9 +350,7 @@
       filterRealEstate: 'عقارات فاخرة (Real Estate)',
       filterComm: 'إعلانات وأطعمة (Commercials)',
       filterInst: 'جهات وجمعيات (Institutional)',
-      awnWide: 'نسخة الشاشات 16:9',
-      awnTall: 'نسخة الجوال 9:16',
-      awnDesc: 'جمعية عون لعلاج الإدمان بعسير — فيلم تعريفي واحد بنسختين: للشاشات وللجوال',
+      awnDesc: 'جمعية عون لعلاج الإدمان بعسير — فيلم تعريفي',
       filterEvents: 'فعاليات ومعارض (Events)',
       filterAi: 'الذكاء الاصطناعي (AI Visuals)',
       playVideo: 'تشغيل الفيديو',
@@ -427,9 +425,7 @@
       filterRealEstate: 'Luxury Real Estate',
       filterComm: 'Commercials & F&B',
       filterInst: 'Institutional',
-      awnWide: 'Screen cut 16:9',
-      awnTall: 'Mobile cut 9:16',
-      awnDesc: 'Awn Association for addiction treatment, Asir. One film, cut for screens and for phones',
+      awnDesc: 'Awn Association for addiction treatment, Asir. Institutional film',
       filterEvents: 'Exhibitions & Events',
       filterAi: 'AI Visuals',
       playVideo: 'Play Film',
@@ -524,47 +520,37 @@
      9. COLOR GRADING BEFORE / AFTER SLIDER
   ------------------------------------------------------------- */
   const colorSlider = document.getElementById('colorSlider');
-  const compAfter = document.getElementById('compAfter');
   const compHandle = document.getElementById('compHandle');
 
-  if (colorSlider && compAfter && compHandle) {
-    let isDown = false;
+  if (colorSlider && compHandle) {
+    let pos = 50;
 
-    const setPosition = (clientX) => {
+    // One value drives both the reveal and the handle, in either language
+    const setPos = (pct) => {
+      pos = Math.min(100, Math.max(0, pct));
+      colorSlider.style.setProperty('--pos', pos + '%');
+      compHandle.setAttribute('aria-valuenow', Math.round(pos));
+    };
+    const follow = (e) => {
       const rect = colorSlider.getBoundingClientRect();
-      let x = clientX - rect.left;
-      if (x < 0) x = 0;
-      if (x > rect.width) x = rect.width;
-
-      const pct = (x / rect.width) * 100;
-      const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
-      if (isRtl) {
-        compAfter.style.width = (100 - pct) + '%';
-      } else {
-        compAfter.style.width = pct + '%';
-      }
-      compHandle.style.left = pct + '%';
+      setPos(((e.clientX - rect.left) / rect.width) * 100);
     };
 
-    colorSlider.addEventListener('mousedown', (e) => {
-      isDown = true;
-      setPosition(e.clientX);
+    colorSlider.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      colorSlider.setPointerCapture(e.pointerId);
+      follow(e);
+    });
+    colorSlider.addEventListener('pointermove', (e) => {
+      if (colorSlider.hasPointerCapture(e.pointerId)) follow(e);
     });
 
-    window.addEventListener('mouseup', () => { isDown = false; });
-    window.addEventListener('mousemove', (e) => {
-      if (isDown) setPosition(e.clientX);
+    compHandle.addEventListener('keydown', (e) => {
+      const next = { ArrowLeft: pos - 5, ArrowRight: pos + 5, Home: 0, End: 100 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      setPos(next);
     });
-
-    colorSlider.addEventListener('touchstart', (e) => {
-      isDown = true;
-      if (e.touches.length > 0) setPosition(e.touches[0].clientX);
-    }, { passive: true });
-
-    window.addEventListener('touchend', () => { isDown = false; });
-    window.addEventListener('touchmove', (e) => {
-      if (isDown && e.touches.length > 0) setPosition(e.touches[0].clientX);
-    }, { passive: true });
   }
 
   /* -------------------------------------------------------------

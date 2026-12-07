@@ -1636,6 +1636,9 @@ img, video {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
   user-select: none;
   cursor: ew-resize;
+  --pos: 50%;
+  direction: ltr; /* before on the left, after on the right, in both languages */
+  touch-action: pan-y;
 }
 
 .comp-slide {
@@ -1656,28 +1659,13 @@ img, video {
   filter: saturate(0.35) contrast(0.72) brightness(1.16) sepia(0.06);
 }
 
+/* Both photos stay full size; "after" is only uncovered from the handle onwards */
 .comp-after {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 50%;
-  overflow: hidden;
   z-index: 2;
-  border-left: 2px solid var(--gold);
-}
-
-[dir="rtl"] .comp-after {
-  border-left: none;
-  border-right: 2px solid var(--gold);
+  clip-path: inset(0 0 0 var(--pos));
 }
 
 .comp-after img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   filter: contrast(1.16) saturate(1.25);
 }
 
@@ -1695,34 +1683,24 @@ img, video {
 }
 
 .tag-before {
-  right: 20px;
+  left: 20px;
   background: rgba(10, 10, 15, 0.8);
   color: var(--muted);
   border: 1px solid var(--line);
 }
 
-[dir="ltr"] .tag-before {
-  right: auto;
-  left: 20px;
-}
-
 .tag-after {
-  left: 20px;
+  right: 20px;
   background: rgba(212, 175, 55, 0.95);
   color: #060608;
   box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
-}
-
-[dir="rtl"] .tag-after {
-  left: auto;
-  right: 20px;
 }
 
 .comp-handle {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 50%;
+  left: var(--pos);
   width: 44px;
   transform: translateX(-50%);
   z-index: 10;
@@ -1767,17 +1745,10 @@ img, video {
   .floating-whatsapp { padding: 12px; border-radius: 50%; }
 }
 
-/* Featured film: landscape and portrait masters side by side at equal height */
+/* Featured film spans the full row */
 .project-featured { grid-column: 1 / -1; }
 
-.featured-pair {
-  display: grid;
-  grid-template-columns: 256fr 81fr; /* 16:9 next to 9:16 */
-  gap: 20px;
-}
-
-.featured-pair .is-portrait { aspect-ratio: 9 / 16; }
-
+.handle-button:focus-visible,
 .video-container:focus-visible {
   outline: 2px solid var(--gold-light);
   outline-offset: 4px;
@@ -1788,6 +1759,8 @@ img, video {
 .video-modal.is-portrait .modal-video-box { aspect-ratio: 9 / 16; }
 
 @media (max-width: 768px) {
-  .featured-pair { grid-template-columns: 1fr; }
-  .featured-pair .is-portrait { aspect-ratio: 4 / 5; }
+  .comparison-container { aspect-ratio: 4 / 5; }
+  .comp-tag { top: 12px; max-width: calc(50% - 20px); padding: 6px 12px; text-align: center; }
+  .tag-before { left: 12px; }
+  .tag-after { right: 12px; }
 }

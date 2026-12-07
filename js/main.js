@@ -354,6 +354,7 @@
       filterEvents: 'فعاليات ومعارض (Events)',
       filterAi: 'الذكاء الاصطناعي (AI Visuals)',
       playVideo: 'تشغيل الفيديو',
+      askFilm: 'أبغى فيلم مثل هذا',
       photoHeadA: 'معرض التصوير التجاري:',
       photoHeadB: 'مزاج القهوة.',
       photoDesc: 'سلسلة تصوير فوتوغرافي تجاري فاخر تُجسّد دفء وتفاصيل القهوة المختصة، بضبط دقيق للإضاءة والظلال وزوايا الرؤية السينمائية.',
@@ -429,6 +430,7 @@
       filterEvents: 'Exhibitions & Events',
       filterAi: 'AI Visuals',
       playVideo: 'Play Film',
+      askFilm: 'I want a film like this',
       photoHeadA: 'Commercial Photography:',
       photoHeadB: 'Mazaj Al Qahwa.',
       photoDesc: 'A premium commercial photography series capturing the warmth, rich aroma, and artisanal extraction of specialty coffee with chiaroscuro precision.',
@@ -490,6 +492,14 @@
       if (translations[lang] && translations[lang][key]) {
         el.textContent = translations[lang][key];
       }
+    });
+
+    // Each film's WhatsApp message follows the language
+    document.querySelectorAll('.ask-link').forEach((link) => {
+      const text = lang === 'ar'
+        ? `السلام عليكم، شفت فيلم "${link.dataset.ar}" في موقعكم وأبغى فيلم مثله.`
+        : `Hello Velora, I saw "${link.dataset.en}" on your website and I want a film like it.`;
+      link.href = 'https://wa.me/966580430494?text=' + encodeURIComponent(text);
     });
 
     if (langBtn) {

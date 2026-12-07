@@ -121,6 +121,23 @@
     });
   });
 
+  // Keyboard access for cards exposed as buttons
+  document.querySelectorAll('.video-container[role="button"]').forEach((container) => {
+    container.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        container.click();
+      }
+    });
+  });
+
+  // Fit the player to the film: portrait films get a portrait frame
+  if (modalVideoPlayer && videoModal) {
+    modalVideoPlayer.addEventListener('loadedmetadata', () => {
+      videoModal.classList.toggle('is-portrait', modalVideoPlayer.videoHeight > modalVideoPlayer.videoWidth);
+    });
+  }
+
   const hideVideoModal = () => {
     if (videoModal && modalVideoPlayer) {
       videoModal.classList.remove('is-active');
@@ -332,6 +349,10 @@
       filterAll: 'الكل (All)',
       filterRealEstate: 'عقارات فاخرة (Real Estate)',
       filterComm: 'إعلانات وأطعمة (Commercials)',
+      filterInst: 'جهات وجمعيات (Institutional)',
+      awnWide: 'نسخة الشاشات 16:9',
+      awnTall: 'نسخة الجوال 9:16',
+      awnDesc: 'جمعية عون لعلاج الإدمان بعسير — فيلم تعريفي واحد بنسختين: للشاشات وللجوال',
       filterEvents: 'فعاليات ومعارض (Events)',
       filterAi: 'الذكاء الاصطناعي (AI Visuals)',
       playVideo: 'تشغيل الفيديو',
@@ -405,6 +426,10 @@
       filterAll: 'All',
       filterRealEstate: 'Luxury Real Estate',
       filterComm: 'Commercials & F&B',
+      filterInst: 'Institutional',
+      awnWide: 'Screen cut 16:9',
+      awnTall: 'Mobile cut 9:16',
+      awnDesc: 'Awn Association for addiction treatment, Asir. One film, cut for screens and for phones',
       filterEvents: 'Exhibitions & Events',
       filterAi: 'AI Visuals',
       playVideo: 'Play Film',

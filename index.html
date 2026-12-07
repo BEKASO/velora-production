@@ -172,12 +172,50 @@
           <button class="filter-btn active" data-filter="all" data-i18n="filterAll">الكل (All)</button>
           <button class="filter-btn" data-filter="real-estate" data-i18n="filterRealEstate">عقارات فاخرة (Real Estate)</button>
           <button class="filter-btn" data-filter="commercial" data-i18n="filterComm">إعلانات وأطعمة (Commercials)</button>
+          <button class="filter-btn" data-filter="institutional" data-i18n="filterInst">جهات وجمعيات (Institutional)</button>
           <button class="filter-btn" data-filter="events" data-i18n="filterEvents">فعاليات ومعارض (Events)</button>
           <button class="filter-btn" data-filter="ai" data-i18n="filterAi">الذكاء الاصطناعي (AI Visuals)</button>
         </div>
 
         <!-- Video Portfolio Grid -->
         <div class="project-grid">
+
+          <!-- Featured: Awn Association (one film, landscape + portrait masters) -->
+          <article class="project-card project-featured" data-category="institutional" data-cursor="PLAY">
+            <div class="featured-pair">
+              <div class="video-container is-landscape" data-video="assets/videos/awn-landscape.mp4" data-title="Awn Association / جمعية عون لعلاج الإدمان" role="button" tabindex="0" aria-label="تشغيل فيلم جمعية عون، نسخة الشاشات 16:9">
+                <video class="card-video" muted loop playsinline preload="none" poster="assets/images/posters/awn-landscape.jpg">
+                  <source src="assets/videos/awn-landscape.mp4" type="video/mp4">
+                </video>
+                <div class="card-overlay">
+                  <div class="play-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <span data-i18n="playVideo">تشغيل الفيديو</span>
+                  </div>
+                </div>
+                <span class="card-tag" data-i18n="awnWide">نسخة الشاشات 16:9</span>
+              </div>
+              <div class="video-container is-portrait" data-video="assets/videos/awn-portrait.mp4" data-title="Awn Association / جمعية عون لعلاج الإدمان" role="button" tabindex="0" aria-label="تشغيل فيلم جمعية عون، نسخة الجوال 9:16">
+                <video class="card-video" muted loop playsinline preload="none" poster="assets/images/posters/awn-portrait.jpg">
+                  <source src="assets/videos/awn-portrait.mp4" type="video/mp4">
+                </video>
+                <div class="card-overlay">
+                  <div class="play-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <span data-i18n="playVideo">تشغيل الفيديو</span>
+                  </div>
+                </div>
+                <span class="card-tag" data-i18n="awnTall">نسخة الجوال 9:16</span>
+              </div>
+            </div>
+            <div class="project-meta">
+              <div class="meta-left">
+                <small>Institutional Film / Abha</small>
+                <h3>AWN ASSOCIATION</h3>
+                <span class="meta-ar" data-i18n="awnDesc">جمعية عون لعلاج الإدمان بعسير — فيلم تعريفي واحد بنسختين: للشاشات وللجوال</span>
+              </div>
+            </div>
+          </article>
 
           <!-- Project 1: Terrace Cabins 1 (Real Estate) -->
           <article class="project-card" data-category="real-estate" data-cursor="PLAY">

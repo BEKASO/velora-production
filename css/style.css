@@ -1766,3 +1766,28 @@ img, video {
   .float-label { display: none; }
   .floating-whatsapp { padding: 12px; border-radius: 50%; }
 }
+
+/* Featured film: landscape and portrait masters side by side at equal height */
+.project-featured { grid-column: 1 / -1; }
+
+.featured-pair {
+  display: grid;
+  grid-template-columns: 256fr 81fr; /* 16:9 next to 9:16 */
+  gap: 20px;
+}
+
+.featured-pair .is-portrait { aspect-ratio: 9 / 16; }
+
+.video-container:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+/* Portrait films in the player */
+.video-modal.is-portrait .modal-dialog { width: min(calc((100vh - 130px) * 9 / 16), calc(100% - 32px)); }
+.video-modal.is-portrait .modal-video-box { aspect-ratio: 9 / 16; }
+
+@media (max-width: 768px) {
+  .featured-pair { grid-template-columns: 1fr; }
+  .featured-pair .is-portrait { aspect-ratio: 4 / 5; }
+}
